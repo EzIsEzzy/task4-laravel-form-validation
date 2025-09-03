@@ -20,14 +20,14 @@
                         @method('POST') @csrf
                         <div class="mb-3">
                           <label class="form-label" for="basic-default-fullname">Title</label>
-                          <input type="text" class="form-control" id="basic-default-fullname" name="title" placeholder="Title of the post">
+                          <input type="text" class="form-control" id="basic-default-fullname" name="title" placeholder="Title of the post" value="{{ old('title') }}">
                           @error('title')
                               <p class="text-danger"> {{ $message }}</p>
                           @enderror
                         </div>
                         <div class="mb-3">
                           <label class="form-label" for="basic-default-message">Content</label>
-                          <textarea id="basic-default-message" class="form-control" name="content" placeholder="Post Content"></textarea>
+                          <textarea id="basic-default-message" class="form-control" name="content" placeholder="Post Content">{{ old('content') }}</textarea>
                           @error('content')
                               <p class="text-danger"> {{ $message }}</p>
                           @enderror
@@ -36,7 +36,12 @@
                         <label for="defaultSelect" class="form-label">Category</label>
                         <select id="defaultSelect" class="form-select" name="category">
                           <option selected disabled value="disabled">Choose Category</option>
+                          {{-- if a category is selected -> change selected, if selected is old -> put it in current--}}
                           @foreach ($categories as $category)
+                   
+                          @if(old('category') && old('category') == $category->id)
+                          <option selected value="{{ old('category') }}">{{ $category->name }} - Current</option>
+                          @endif
                               <option value="{{ $category->id }}">{{ $category->name }}</option>
                           @endforeach
                         </select>
